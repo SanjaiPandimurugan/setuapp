@@ -1,0 +1,26 @@
+{
+  "name": "ISL Bridge - Indian Sign Language Translator",
+  "short_name": "ISL Bridge",
+  "description": "Revolutionary platform that translates Indian Sign Language gestures into speech or text in real-time",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#3498db",
+  "background_color": "#ecf0f1",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["accessibility", "education", "health", "productivity"],
+  "screenshots": [
+    {
+      "src": "/screenshot1.png",
+      "sizes": "1280x720",
+      "type": "image/png"
+    }
+  ]
+}
