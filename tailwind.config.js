@@ -7,6 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
+        // NEW THEME COLORS
+        'brand-green': '#2ac955',     // Buttons
+        'brand-gray': '#eeeeee',      // Navbar
+        'brand-purple': '#a168ff',    // Templates/Cards
+        'brand-black': '#000000',     // Text/Accents
+        
         // PRIMARY BLUE - Trust & Accessibility (Navigation, Core Features)
         primary: '#3498db',      
         'primary-light': '#5dade2',
@@ -45,6 +51,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
       },
       spacing: {
         '18': '4.5rem',
