@@ -157,160 +157,203 @@ const VideoTranslator = () => {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-white to-background">
-      {/* Header */}
-      <div className="bg-white shadow-lg border-b border-gray-100">
+    <div className="h-screen flex flex-col bg-gradient-to-br from-slate-50 via-white to-emerald-50 overflow-hidden">
+      {/* Professional Navbar */}
+      <div className="bg-white shadow-lg border-b border-slate-200 backdrop-blur-sm bg-white/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg">
                 <Volume2 className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-dark">ISL Video Translator</h1>
-                <p className="text-sm text-gray-600">Real-time Sign Language Recognition</p>
+                <h1 className="text-lg font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">ISL Video Translator</h1>
+                <p className="text-xs text-slate-600 font-medium">Real-time Sign Language Recognition</p>
               </div>
             </div>
             
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-3">
               <button
                 onClick={() => navigate('/instructions')}
-                className="flex items-center space-x-2 text-gray-600 hover:text-accent transition-colors duration-200"
+                className="flex items-center space-x-2 px-3 py-2 text-sm text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all duration-200 font-medium"
               >
-                <Home className="w-5 h-5" />
-                <span>Instructions</span>
+                <Home className="w-4 h-4" />
+                <span className="hidden sm:inline">Guide</span>
               </button>
               
               <button
-                onClick={logout}
-                className="flex items-center space-x-2 text-gray-600 hover:text-red-500 transition-colors duration-200"
+                onClick={() => navigate('/')}
+                className="flex items-center space-x-2 px-3 py-2 text-sm text-slate-600 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all duration-200 font-medium"
               >
-                <LogOut className="w-5 h-5" />
-                <span>Logout</span>
+                <LogOut className="w-4 h-4" />
+                <span className="hidden sm:inline">Exit</span>
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Video Feed Section */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Camera Feed */}
+      {/* Main Content Area */}
+      <div className="flex-1 overflow-hidden p-6">
+        <div className="h-full max-w-7xl mx-auto grid lg:grid-cols-3 gap-6">
+          
+          {/* Left Column - Video Feed (2 columns width) */}
+          <div className="lg:col-span-2 flex flex-col gap-4 h-full">
+            {/* Camera Feed Card */}
             <motion.div 
-              className="bg-white rounded-3xl shadow-xl overflow-hidden"
-              initial={{ opacity: 0, y: 30 }}
+              className="flex-1 bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl overflow-hidden border border-slate-200 flex flex-col"
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
             >
-              <div className="bg-accent p-4">
-                <h3 className="text-white font-semibold text-lg flex items-center">
-                  <Camera className="w-5 h-5 mr-2" />
-                  Live Camera Feed
+              {/* Camera Header */}
+              <div className="bg-gradient-to-r from-emerald-500 to-teal-600 px-5 py-3.5 flex justify-between items-center">
+                <div className="flex items-center space-x-3">
+                  <Camera className="w-5 h-5 text-white" />
+                  <h3 className="text-white font-bold text-base">Live Camera Feed</h3>
                   {cameraEnabled && (
-                    <span className="ml-3 px-2 py-1 bg-accent-dark rounded-full text-xs">
-                      LIVE
-                    </span>
+                    <motion.span 
+                      className="px-2.5 py-1 bg-red-500 rounded-full text-xs text-white font-bold flex items-center space-x-1.5"
+                      animate={{ opacity: [1, 0.5, 1] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                    >
+                      <div className="w-2 h-2 bg-white rounded-full"></div>
+                      <span>LIVE</span>
+                    </motion.span>
                   )}
-                </h3>
-              </div>
-              
-              <div className="p-6">
-                <div className="relative bg-gray-900 rounded-2xl overflow-hidden aspect-video">
-                  <video
-                    ref={videoRef}
-                    autoPlay
-                    muted
-                    className="w-full h-full object-cover"
-                  />
-                  
-                  {!cameraEnabled && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-gray-900">
-                      <div className="text-center text-white">
-                        <Camera className="w-16 h-16 mx-auto mb-4 opacity-50" />
-                        <p className="text-lg mb-4">Camera not started</p>
-                        <button
-                          onClick={startCamera}
-                          disabled={isConnecting}
-                          className="bg-accent hover:bg-accent-dark text-white px-6 py-3 rounded-full transition-all duration-200 flex items-center space-x-2 mx-auto"
-                        >
-                          {isConnecting ? (
-                            <>
-                              <Loader className="w-5 h-5 animate-spin" />
-                              <span>Connecting...</span>
-                            </>
-                          ) : (
-                            <>
-                              <Camera className="w-5 h-5" />
-                              <span>Start Camera</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                  
-                  {/* ML Processing Overlay */}
-                  {(isProcessing || isRecording) && cameraEnabled && (
-                    <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                      <motion.div 
-                        className="bg-white rounded-2xl p-6 text-center max-w-sm mx-4"
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                      >
-                        {isProcessing ? (
-                          <>
-                            <motion.div
-                              animate={{ rotate: 360 }}
-                              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                              className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full mx-auto mb-4"
-                            />
-                            <p className="text-lg font-semibold text-dark mb-2">Processing Signs...</p>
-                            <p className="text-sm text-gray-600">AI is analyzing your gestures</p>
-                          </>
-                        ) : (
-                          <>
-                            <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                              <div className="w-4 h-4 bg-white rounded-full animate-pulse"></div>
-                            </div>
-                            <p className="text-lg font-semibold text-dark mb-2">Recording...</p>
-                            <p className="text-sm text-gray-600">Make your sign language gestures</p>
-                          </>
-                        )}
-                      </motion.div>
-                    </div>
-                  )}
-
-                  {/* Detection Status */}
-                  {detectedSign && (
-                    <div className="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">
-                      {detectedSign}
+                </div>
+                
+                <div className="flex items-center space-x-2">
+                  {confidence > 0 && (
+                    <div className="flex items-center space-x-1.5 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-lg">
+                      <CheckCircle className="w-4 h-4 text-white" />
+                      <span className="text-xs text-white font-bold">{confidence}%</span>
                     </div>
                   )}
                 </div>
               </div>
+              
+              {/* Video Container */}
+              <div className="relative flex-1 bg-slate-900">
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  muted
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                
+                {!cameraEnabled && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.5 }}
+                      className="text-center"
+                    >
+                      <div className="w-20 h-20 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-2xl">
+                        <Camera className="w-10 h-10 text-white" />
+                      </div>
+                      <h3 className="text-white text-xl font-bold mb-2">Camera Not Active</h3>
+                      <p className="text-slate-400 mb-6 max-w-sm">Click the button below to start your camera and begin translating</p>
+                      <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={startCamera}
+                        disabled={isConnecting}
+                        className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-8 py-3 rounded-xl transition-all duration-200 flex items-center space-x-2 mx-auto shadow-lg font-semibold disabled:opacity-50"
+                      >
+                        {isConnecting ? (
+                          <>
+                            <Loader className="w-5 h-5 animate-spin" />
+                            <span>Connecting...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Camera className="w-5 h-5" />
+                            <span>Start Camera</span>
+                          </>
+                        )}
+                      </motion.button>
+                    </motion.div>
+                  </div>
+                )}
+                
+                {/* ML Processing Overlay */}
+                <AnimatePresence>
+                  {(isProcessing || isRecording) && cameraEnabled && (
+                    <motion.div 
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center"
+                    >
+                      <motion.div 
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.8, opacity: 0 }}
+                        className="bg-white rounded-2xl p-6 text-center max-w-sm mx-4 shadow-2xl"
+                      >
+                        {isProcessing ? (
+                          <>
+                            <motion.div
+                              className="w-16 h-16 mx-auto mb-4"
+                              animate={{ rotate: 360 }}
+                              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                            >
+                              <div className="w-full h-full border-4 border-emerald-500 border-t-transparent rounded-full"></div>
+                            </motion.div>
+                            <h4 className="text-lg font-bold text-slate-800 mb-2">Analyzing Signs...</h4>
+                            <p className="text-sm text-slate-600">AI is processing your gestures</p>
+                          </>
+                        ) : (
+                          <>
+                            <motion.div 
+                              className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4"
+                              animate={{ scale: [1, 1.1, 1] }}
+                              transition={{ duration: 1.5, repeat: Infinity }}
+                            >
+                              <div className="w-6 h-6 bg-white rounded-full"></div>
+                            </motion.div>
+                            <h4 className="text-lg font-bold text-slate-800 mb-2">Recording...</h4>
+                            <p className="text-sm text-slate-600">Perform your sign language gestures</p>
+                          </>
+                        )}
+                      </motion.div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Detection Status Badge */}
+                {detectedSign && cameraEnabled && (
+                  <motion.div 
+                    initial={{ y: -20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    className="absolute top-4 left-4 bg-emerald-500 text-white px-3 py-2 rounded-lg text-sm font-semibold shadow-lg flex items-center space-x-2"
+                  >
+                    <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                    <span>{detectedSign}</span>
+                  </motion.div>
+                )}
+              </div>
             </motion.div>
 
-            {/* Controls */}
+            {/* Control Panel */}
             <motion.div 
-              className="bg-white rounded-3xl shadow-xl p-6"
-              initial={{ opacity: 0, y: 30 }}
+              className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl px-6 py-4 border border-slate-200"
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h3 className="font-semibold text-lg mb-6 text-dark">Translation Controls</h3>
-              
-              <div className="flex flex-wrap gap-4">
-                {/* Record Button */}
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {/* Primary Record Button */}
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={toggleRecording}
-                  className={`flex items-center space-x-2 px-6 py-3 rounded-full font-medium transition-all duration-200 ${
+                  className={`flex items-center justify-center space-x-2 px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 shadow-lg ${
                     isRecording 
                       ? 'bg-red-500 text-white hover:bg-red-600' 
-                      : 'bg-accent text-white hover:bg-accent-dark'
+                      : 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:from-emerald-600 hover:to-teal-700'
                   }`}
                   disabled={!cameraEnabled || isProcessing}
                 >
@@ -328,168 +371,198 @@ const VideoTranslator = () => {
                 </motion.button>
 
                 {/* Camera Toggle */}
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={cameraEnabled ? stopCamera : startCamera}
-                  className={`flex items-center space-x-2 px-4 py-3 rounded-full font-medium transition-all duration-200 ${
+                  className={`flex items-center justify-center space-x-2 px-5 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 shadow-md ${
                     cameraEnabled 
-                      ? 'bg-gray-200 text-gray-700 hover:bg-gray-300' 
-                      : 'bg-primary text-white hover:bg-primary-dark'
+                      ? 'bg-slate-200 text-slate-700 hover:bg-slate-300' 
+                      : 'bg-white border-2 border-emerald-500 text-emerald-600 hover:bg-emerald-50'
                   }`}
                 >
-                  <Camera className="w-4 h-4" />
-                  <span>{cameraEnabled ? 'Stop Camera' : 'Start Camera'}</span>
-                </button>
+                  <Camera className="w-5 h-5" />
+                  <span className="hidden sm:inline">{cameraEnabled ? 'Stop Camera' : 'Start Camera'}</span>
+                </motion.button>
 
                 {/* Audio Toggle */}
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => setAudioEnabled(!audioEnabled)}
-                  className={`flex items-center space-x-2 px-4 py-3 rounded-full font-medium transition-all duration-200 ${
+                  className={`flex items-center justify-center space-x-2 px-5 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 shadow-md ${
                     audioEnabled 
-                      ? 'bg-accent text-white hover:bg-accent-dark' 
-                      : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white' 
+                      : 'bg-slate-200 text-slate-700'
                   }`}
                 >
-                  {audioEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-                  <span>{audioEnabled ? 'Audio On' : 'Audio Off'}</span>
-                </button>
+                  {audioEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
+                  <span className="hidden sm:inline">{audioEnabled ? 'Audio On' : 'Audio Off'}</span>
+                </motion.button>
 
                 {/* Reset */}
-                <button 
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={resetTranslation}
-                  className="flex items-center space-x-2 px-4 py-3 rounded-full font-medium bg-gray-200 text-gray-700 hover:bg-gray-300 transition-all duration-200"
+                  className="flex items-center justify-center space-x-2 px-5 py-3.5 rounded-xl font-bold text-sm bg-white border-2 border-slate-200 text-slate-700 hover:bg-slate-50 transition-all duration-200 shadow-md"
                 >
-                  <RotateCcw className="w-4 h-4" />
-                  <span>Reset</span>
-                </button>
+                  <RotateCcw className="w-5 h-5" />
+                  <span className="hidden sm:inline">Reset</span>
+                </motion.button>
               </div>
             </motion.div>
           </div>
 
-          {/* Results Section */}
-          <div className="space-y-6">
-            {/* Current Translation */}
+          {/* Right Column - Results & History */}
+          <div className="flex flex-col gap-4 h-full">
+            {/* Translation Result Card */}
             <motion.div 
-              className="bg-white rounded-3xl shadow-xl"
-              initial={{ opacity: 0, x: 30 }}
+              className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl border border-slate-200 flex-1 flex flex-col overflow-hidden"
+              initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
             >
-              <div className="bg-accent p-4 rounded-t-3xl">
-                <h3 className="text-white font-semibold text-lg flex items-center">
+              {/* Result Header */}
+              <div className="bg-gradient-to-r from-emerald-500 to-teal-600 px-5 py-3.5">
+                <h3 className="text-white font-bold text-base flex items-center">
                   <FileText className="w-5 h-5 mr-2" />
                   Translation Result
                 </h3>
               </div>
               
-              <div className="p-6">
-                <AnimatePresence>
+              {/* Result Content */}
+              <div className="flex-1 overflow-y-auto p-5">
+                <AnimatePresence mode="wait">
                   {translatedText ? (
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -20 }}
-                      className="space-y-4"
+                      className="space-y-4 h-full flex flex-col"
                     >
-                      <div className="bg-gradient-to-r from-background to-white p-6 rounded-xl border border-gray-100">
-                        <p className="text-lg text-dark leading-relaxed mb-3">{translatedText}</p>
+                      {/* Translation Text */}
+                      <div className="bg-gradient-to-br from-emerald-50 to-teal-50 p-5 rounded-xl border-2 border-emerald-100 shadow-sm">
+                        <p className="text-base text-slate-800 leading-relaxed font-semibold mb-4">{translatedText}</p>
                         
                         {/* Confidence Score */}
-                        <div className="flex items-center space-x-2 mb-4">
-                          <CheckCircle className="w-5 h-5 text-accent" />
-                          <span className="text-sm text-gray-600">
-                            Confidence: <span className="font-semibold text-accent">{confidence}%</span>
-                          </span>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-2">
+                            <CheckCircle className="w-5 h-5 text-emerald-600" />
+                            <span className="text-sm text-slate-600 font-semibold">
+                              Confidence: <span className="font-bold text-emerald-600">{confidence}%</span>
+                            </span>
+                          </div>
+                          
+                          {/* Confidence Progress Bar */}
+                          <div className="w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden shadow-inner">
+                            <motion.div 
+                              className="h-full bg-gradient-to-r from-emerald-500 to-teal-600 rounded-full"
+                              initial={{ width: 0 }}
+                              animate={{ width: `${confidence}%` }}
+                              transition={{ duration: 0.8 }}
+                            />
+                          </div>
                         </div>
+                      </div>
+                      
+                      {/* Action Buttons */}
+                      <div className="grid grid-cols-3 gap-3">
+                        <motion.button 
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          onClick={speakTranslation}
+                          className="flex flex-col items-center justify-center space-y-2 p-4 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-xl hover:from-emerald-600 hover:to-teal-700 transition-all duration-200 shadow-lg"
+                        >
+                          <Volume2 className="w-6 h-6" />
+                          <span className="text-xs font-bold">Speak</span>
+                        </motion.button>
                         
-                        {/* Action Buttons */}
-                        <div className="flex gap-2">
-                          <button 
-                            onClick={speakTranslation}
-                            className="flex items-center space-x-2 px-4 py-2 bg-accent text-white rounded-lg hover:bg-accent-dark transition-all duration-200"
-                          >
-                            <Volume2 className="w-4 h-4" />
-                            <span>Speak</span>
-                          </button>
-                          
-                          <button className="flex items-center space-x-2 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all duration-200">
-                            <Download className="w-4 h-4" />
-                            <span>Save</span>
-                          </button>
-                          
-                          <button className="flex items-center space-x-2 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all duration-200">
-                            <Share className="w-4 h-4" />
-                            <span>Share</span>
-                          </button>
-                        </div>
+                        <motion.button 
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          className="flex flex-col items-center justify-center space-y-2 p-4 bg-white border-2 border-slate-200 text-slate-700 rounded-xl hover:bg-slate-50 transition-all duration-200 shadow-md"
+                        >
+                          <Download className="w-6 h-6" />
+                          <span className="text-xs font-bold">Save</span>
+                        </motion.button>
+                        
+                        <motion.button 
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          className="flex flex-col items-center justify-center space-y-2 p-4 bg-white border-2 border-slate-200 text-slate-700 rounded-xl hover:bg-slate-50 transition-all duration-200 shadow-md"
+                        >
+                          <Share className="w-6 h-6" />
+                          <span className="text-xs font-bold">Share</span>
+                        </motion.button>
                       </div>
                     </motion.div>
                   ) : (
-                    <div className="text-center py-12">
-                      <FileText className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-                      <p className="text-gray-500 text-lg">
-                        Start signing to see translation results
+                    <motion.div 
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="flex flex-col items-center justify-center h-full"
+                    >
+                      <div className="w-20 h-20 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mb-4 shadow-inner">
+                        <FileText className="w-10 h-10 text-slate-400" />
+                      </div>
+                      <h4 className="text-slate-700 font-bold text-base mb-2">No Translation Yet</h4>
+                      <p className="text-slate-500 text-sm text-center max-w-xs leading-relaxed">
+                        Start signing to see translation results appear here
                       </p>
-                    </div>
+                    </motion.div>
                   )}
                 </AnimatePresence>
               </div>
             </motion.div>
 
-            {/* Translation History */}
+            {/* Translation History Card */}
             <motion.div 
-              className="bg-white rounded-3xl shadow-xl"
-              initial={{ opacity: 0, x: 30 }}
+              className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl border border-slate-200 h-80 flex flex-col overflow-hidden"
+              initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <div className="bg-primary p-4 rounded-t-3xl">
-                <h3 className="text-white font-semibold text-lg">Recent Translations</h3>
+              {/* History Header */}
+              <div className="bg-gradient-to-r from-slate-700 to-slate-800 px-5 py-3.5 flex justify-between items-center">
+                <h3 className="text-white font-bold text-base">Recent Translations</h3>
+                <span className="px-2.5 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs text-white font-bold">
+                  {translationHistory.length}
+                </span>
               </div>
               
-              <div className="p-6">
+              {/* History Content */}
+              <div className="flex-1 overflow-y-auto p-4">
                 {translationHistory.length > 0 ? (
                   <div className="space-y-3">
-                    {translationHistory.map((translation) => (
+                    {translationHistory.map((translation, index) => (
                       <motion.div
                         key={translation.id}
-                        className="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors duration-200 cursor-pointer"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                        className="p-3.5 bg-gradient-to-r from-slate-50 to-white rounded-xl hover:from-slate-100 hover:to-slate-50 transition-all duration-200 cursor-pointer border border-slate-100 shadow-sm"
                       >
-                        <p className="text-gray-700 mb-2">{translation.text}</p>
-                        <div className="flex justify-between text-xs text-gray-500">
-                          <span>{translation.timestamp}</span>
-                          <span>{translation.confidence}% confidence</span>
+                        <p className="text-sm text-slate-700 font-semibold mb-2 line-clamp-2">{translation.text}</p>
+                        <div className="flex justify-between items-center">
+                          <span className="text-xs text-slate-500 font-medium">{translation.timestamp}</span>
+                          <div className="flex items-center space-x-1.5">
+                            <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+                            <span className="text-xs text-emerald-600 font-bold">{translation.confidence}%</span>
+                          </div>
                         </div>
                       </motion.div>
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-8">
-                    <p className="text-gray-500">No translations yet</p>
+                  <div className="flex flex-col items-center justify-center h-full">
+                    <div className="w-14 h-14 bg-slate-100 rounded-xl flex items-center justify-center mb-3 shadow-inner">
+                      <FileText className="w-7 h-7 text-slate-400" />
+                    </div>
+                    <p className="text-slate-500 text-sm font-medium">No history yet</p>
                   </div>
                 )}
               </div>
-            </motion.div>
-
-            {/* Tips */}
-            <motion.div 
-              className="bg-gradient-to-r from-accent/10 to-accent/5 rounded-3xl p-6 border border-accent/20"
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-            >
-              <div className="flex items-center space-x-2 mb-4">
-                <AlertCircle className="w-5 h-5 text-accent" />
-                <h4 className="font-semibold text-dark">Tips for Better Recognition</h4>
-              </div>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li>• Ensure good lighting and clear view of hands</li>
-                <li>• Sign at a moderate pace for better accuracy</li>
-                <li>• Keep hands within the camera frame</li>
-                <li>• Use standard ISL gestures for best results</li>
-                <li>• Pause between different signs</li>
-              </ul>
             </motion.div>
           </div>
         </div>

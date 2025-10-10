@@ -374,17 +374,6 @@ const ISLTranslator = () => {
                 </button>
               </div>
             </div>
-
-            {/* Tips */}
-            <div className="bg-gradient-to-r from-accent/10 to-secondary/10 rounded-2xl p-6 border border-accent/20">
-              <h4 className="font-semibold text-dark mb-3">💡 Tips for Better Recognition</h4>
-              <ul className="space-y-2 text-gray-600">
-                <li>• Ensure good lighting and clear view of hands</li>
-                <li>• Sign at a moderate pace for better accuracy</li>
-                <li>• Keep hands within the camera frame</li>
-                <li>• Use standard ISL gestures for best results</li>
-              </ul>
-            </div>
           </motion.div>
         </div>
       </div>
