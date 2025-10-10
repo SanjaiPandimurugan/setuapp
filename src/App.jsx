@@ -1,10 +1,12 @@
 import React from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import LogoPage from './components/LogoPage'
-import LoginPage from './components/LoginPage'
-import RegisterPage from './components/RegisterPage'
-import InstructionsPage from './components/InstructionsPage'
-import VideoTranslator from './components/VideoTranslator'
+import HomePage from './components/HomePage'
+import TutorialPage from './components/TutorialPage'
+import NewTranslatorPage from './components/NewTranslatorPage'
+import NewChatbotPage from './components/NewChatbotPage'
+import LogsPage from './components/LogsPage'
+import LLMDiscussionPage from './components/LLMDiscussionPage'
 import './App.css'
 
 function App() {
@@ -14,10 +16,12 @@ function App() {
         <main id="main-content">
           <Routes>
             <Route path="/" element={<LogoPage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/instructions" element={<InstructionsPage />} />
-            <Route path="/translator" element={<VideoTranslator />} />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/tutorial" element={<TutorialPage />} />
+            <Route path="/translator" element={<NewTranslatorPage />} />
+            <Route path="/chatbot" element={<NewChatbotPage />} />
+            <Route path="/logs" element={<LogsPage />} />
+            <Route path="/llm-discussion" element={<LLMDiscussionPage />} />
           </Routes>
         </main>
       </div>
