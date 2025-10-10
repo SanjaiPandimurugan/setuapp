@@ -119,20 +119,6 @@ const TutorialPage = () => {
 
       <div className="pt-24 pb-12 px-4 md:px-8">
         <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-8"
-          >
-            <h1 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-3">
-              Learn Basic ISL Gestures
-            </h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Master essential Indian Sign Language gestures step by step
-            </p>
-          </motion.div>
-
           {/* Progress Bar */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
