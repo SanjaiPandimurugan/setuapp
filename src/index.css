@@ -9,9 +9,13 @@
   }
   
   body {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', 'Poppins', sans-serif;
   }
 }
 
@@ -22,19 +26,15 @@
   }
   
   .btn-primary {
-    @apply bg-primary text-white hover:bg-primary/90 focus:ring-primary;
+    @apply bg-button text-white hover:bg-button-hover focus:ring-button;
   }
   
   .btn-secondary {
-    @apply bg-secondary text-white hover:bg-secondary/90 focus:ring-secondary;
-  }
-  
-  .btn-accent {
-    @apply bg-accent text-white hover:bg-accent/90 focus:ring-accent;
+    @apply bg-primary text-white hover:bg-primary-dark focus:ring-primary;
   }
   
   .btn-outline {
-    @apply border-2 border-primary text-primary hover:bg-primary hover:text-white focus:ring-primary;
+    @apply border-2 border-button text-button hover:bg-button hover:text-white focus:ring-button;
   }
   
   /* Custom card components */

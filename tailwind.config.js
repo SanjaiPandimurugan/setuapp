@@ -7,44 +7,42 @@ export default {
   theme: {
     extend: {
       colors: {
-        // PRIMARY BLUE - Trust & Accessibility (Navigation, Core Features)
-        primary: '#3498db',      
-        'primary-light': '#5dade2',
-        'primary-dark': '#2980b9',
+        // ISL Bridge Brand Colors
+        primary: '#a168ff',      // Purple for main content
+        'primary-light': '#b88aff',
+        'primary-dark': '#8845ff',
         
-        // SECONDARY ORANGE - Creativity & Inclusivity (Innovation, CTAs)
-        secondary: '#f1c40f',    
-        'secondary-light': '#f4d03f',
-        'secondary-dark': '#d68910',
+        button: '#2ac955',       // Green for buttons/CTAs
+        'button-hover': '#24b34a',
+        'button-dark': '#1f9d3f',
         
-        // ACCENT GREEN - Success & Energy (Actions, Confirmations)
-        accent: '#2ecc71',       
-        'accent-light': '#58d68d',
-        'accent-dark': '#27ae60',
-        
-        // NEUTRAL COLORS
-        background: '#ecf0f1',   
-        dark: '#2c3e50',
+        navbar: '#eeeeee',       // Light gray for navbar
+        background: '#ffffff',   
+        dark: '#1a1a1a',
         light: '#ffffff',
         
         // SEMANTIC COLORS
-        success: '#2ecc71',      // Green for success states
-        warning: '#f1c40f',      // Orange for warnings/attention
-        info: '#3498db',         // Blue for information
-        error: '#e74c3c',        // Red for errors
+        success: '#2ac955',      
+        warning: '#ffc107',      
+        info: '#a168ff',        
+        error: '#e74c3c',        
         
         gray: {
-          50: '#f8f9fa',
-          100: '#ecf0f1',
-          200: '#bdc3c7',
-          300: '#95a5a6',
-          400: '#7f8c8d',
-          500: '#34495e',
-          600: '#2c3e50',
+          50: '#fafafa',
+          100: '#f5f5f5',
+          200: '#eeeeee',
+          300: '#e0e0e0',
+          400: '#bdbdbd',
+          500: '#9e9e9e',
+          600: '#757575',
+          700: '#616161',
+          800: '#424242',
+          900: '#212121',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
+        heading: ['Montserrat', 'sans-serif'],
       },
       spacing: {
         '18': '4.5rem',
