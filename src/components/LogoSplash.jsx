@@ -14,14 +14,14 @@ const LogoSplash = () => {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary via-primary-dark to-primary-light flex items-center justify-center overflow-hidden">
+    <div className="min-h-screen bg-white flex items-center justify-center overflow-hidden">
       {/* Animated background circles */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
-          className="absolute -top-24 -left-24 w-96 h-96 bg-white/10 rounded-full"
+          className="absolute -top-24 -left-24 w-96 h-96 bg-blue-50 rounded-full"
           animate={{
             scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
+            opacity: [0.4, 0.6, 0.4],
           }}
           transition={{
             duration: 4,
@@ -30,7 +30,19 @@ const LogoSplash = () => {
           }}
         />
         <motion.div
-          className="absolute -bottom-24 -right-24 w-96 h-96 bg-white/10 rounded-full"
+          className="absolute top-1/2 right-1/4 w-64 h-64 bg-blue-100 rounded-full"
+          animate={{
+            scale: [1.1, 0.9, 1.1],
+            opacity: [0.3, 0.5, 0.3],
+          }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div
+          className="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-50 rounded-full"
           animate={{
             scale: [1.2, 1, 1.2],
             opacity: [0.5, 0.3, 0.5],
@@ -57,9 +69,9 @@ const LogoSplash = () => {
           className="mb-8"
         >
           {/* ISL Logo Icon */}
-          <div className="mx-auto w-32 h-32 bg-white rounded-3xl shadow-2xl flex items-center justify-center mb-6">
+          <div className="mx-auto w-32 h-32 bg-gradient-to-br from-blue-600 to-blue-700 rounded-3xl shadow-2xl flex items-center justify-center mb-6">
             <svg
-              className="w-20 h-20 text-primary"
+              className="w-20 h-20 text-white"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -85,7 +97,7 @@ const LogoSplash = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-5xl md:text-6xl font-heading font-bold text-white mb-4"
+            className="text-5xl md:text-6xl font-heading font-bold text-dark mb-4"
           >
             ISL Bridge
           </motion.h1>
@@ -95,7 +107,7 @@ const LogoSplash = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1, duration: 0.8 }}
-            className="text-xl text-white/90 font-light"
+            className="text-xl text-gray-600 font-medium"
           >
             Breaking Barriers, Building Connections
           </motion.p>
@@ -109,7 +121,7 @@ const LogoSplash = () => {
           className="flex justify-center items-center space-x-2 mt-12"
         >
           <motion.div
-            className="w-3 h-3 bg-white rounded-full"
+            className="w-3 h-3 bg-blue-600 rounded-full"
             animate={{
               scale: [1, 1.5, 1],
               opacity: [1, 0.5, 1],
@@ -121,7 +133,7 @@ const LogoSplash = () => {
             }}
           />
           <motion.div
-            className="w-3 h-3 bg-white rounded-full"
+            className="w-3 h-3 bg-blue-600 rounded-full"
             animate={{
               scale: [1, 1.5, 1],
               opacity: [1, 0.5, 1],
@@ -133,7 +145,7 @@ const LogoSplash = () => {
             }}
           />
           <motion.div
-            className="w-3 h-3 bg-white rounded-full"
+            className="w-3 h-3 bg-blue-600 rounded-full"
             animate={{
               scale: [1, 1.5, 1],
               opacity: [1, 0.5, 1],
